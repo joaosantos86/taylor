@@ -1,9 +1,10 @@
 ---
 name: taylor
 description: Audits a project's UI and tailors the details AI-generated interfaces leave at browser defaults — select, checkbox, radio, switch, range, file, date, number, search, color, textarea, progress, details/summary, scrollbars, text selection, caret, focus ring, autofill, placeholder, favicon, app icons (apple-touch, PWA manifest) and the browser theme-color. Detects the stack in use (plain CSS, Tailwind, React/Next, Vue/Nuxt, Svelte, Angular, Astro, server templates, etc.) and dresses every control with the design tokens the project already has. Use when the user asks to "run Taylor", tailor or polish native controls, style scrollbars/selects/checkboxes, replace a template favicon (vite.svg, the Next.js or React default), or when a UI shows controls that still look like the browser default.
+license: MIT
 metadata:
   author: joaosantos86
-  version: 1.0.0
+  version: 0.1.0
 ---
 
 # Taylor

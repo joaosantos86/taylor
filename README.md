@@ -39,3 +39,7 @@ node scripts/audit.mjs path/to/project --json     # JSON
 node scripts/favicon.mjs --out path/to/project/public --text "A" --bg "#0f766e" --name "Acme"
 node scripts/favicon.mjs --out path/to/project/public --from logo.svg --bg "#0f766e"
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
