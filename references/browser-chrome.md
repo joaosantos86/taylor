@@ -18,7 +18,7 @@ The tab icon is the first thing that gives a template away: `vite.svg`, the Next
 ## Designing the icon
 
 1. **Has a logo?** Use the symbol (not the wordmark). Simplify: fine details disappear at 16×16.
-2. **No logo?** Use the product name's initial, in the project's font if possible, on the brand color. Ask the user if there is no clear name.
+2. **No logo?** Do not touch the favicon or app icons. Keep whatever the project has, template icons included, and note it in the report. Do not generate a letter icon.
 3. Brand-color background with a radius matching the system's personality (small radius in the project → squarer icon).
 4. Letter/background contrast ≥ 4.5:1.
 5. Dark mode in SVG: if the icon has a transparent background, switch the glyph color with `@media (prefers-color-scheme: dark)` inside the SVG. The generator does this with `--transparent`.

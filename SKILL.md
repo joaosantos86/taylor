@@ -66,17 +66,19 @@ Apply in this order. Each item has a recipe in [references/controls.md](referenc
 4. **Select** (custom chevron, padding, dark-mode `option`; `appearance: base-select` as progressive enhancement).
 5. **Text, number, search, date/time, file, color inputs and textarea** — only the ones the project uses.
 6. **Range, progress, meter, details/summary** — only the ones the project uses.
-7. **Favicon, app icons, manifest and theme-color.** Use the generator:
+7. **Favicon, app icons, manifest and theme-color.** Only when the project has its own logo. Look for it in the code: an SVG/PNG named `logo*`, `brand*` or `mark*` in `public/`, `static/`, `assets/` or `src/`, or the image/inline SVG used in the header/navbar. Template logos (`vite.svg`, `react.svg`, `next.svg`, `vercel.svg`, etc.) do not count.
+
+   **No logo found?** Leave the favicon and icons exactly as they are, including template icons. Do not generate a letter icon and do not ask. Say in the report that no logo was found and the favicon was kept. `theme-color` can still be set.
+
+   **Logo found?** Use the generator with it:
 
    ```bash
-   node <skill-dir>/scripts/favicon.mjs --out <public-dir> --text "A" --bg "#0f766e" --fg "#ffffff"
-   # or from an existing logo
    node <skill-dir>/scripts/favicon.mjs --out <public-dir> --from path/to/logo.svg --bg "#0f766e"
    ```
 
    It writes `icon.svg` (with dark-mode variant), `manifest.webmanifest` and, if `sharp` is installed in the project, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `icon-maskable-512.png`. Then wire them into `<head>` the way the stack expects (see [references/browser-chrome.md](references/browser-chrome.md)). Remove template icons (`vite.svg`, `react.svg`, `logo192.png`, the default Next/Nuxt/Angular/Astro favicon) and their references.
 
-   Color and letter/logo come from the project. If there is no logo and no clear product name, ask the user what the icon should show.
+   Background color comes from the project's brand color.
 
 Skip whatever the project does not use. Do not write CSS for controls that do not exist.
 
@@ -101,6 +103,5 @@ Reply to the user with:
 ## When to ask the user
 
 - The project has no brand color and no tokens.
-- There is no logo and no name for the favicon.
 - Two component libraries compete, or an external design system (private package) must not be edited.
 - The change would require swapping or adding a dependency (e.g. `@tailwindcss/forms`, `sharp`). Ask before installing.
