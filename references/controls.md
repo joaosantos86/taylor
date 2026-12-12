@@ -192,7 +192,8 @@ select[multiple], select[size]:not([size="1"]) {
 }
 select option { background: var(--taylor-surface); color: var(--taylor-text); }
 
-/* Progressive enhancement: fully stylable select (Chromium 135+) */
+/* Required: the open list of options. Without this block the popup stays at browser default. Chromium 135+;
+   Firefox and Safari draw the list with the OS and only take the option background/color above. */
 @supports (appearance: base-select) {
   select, ::picker(select) { appearance: base-select; }
   select { background-image: none; }

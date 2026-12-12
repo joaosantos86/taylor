@@ -27,6 +27,7 @@ Use it for the audit (what to look for) and for verification (what must be done)
 |---|---|
 | accent | `accent-color`, `accent-` class |
 | appearance | `appearance: none`, `appearance-none`, `base-select` |
+| select open list | `::picker(select)`, `::picker-icon`, `option::checkmark` |
 | scrollbar | `::-webkit-scrollbar`, `scrollbar-color`, `scrollbar-width`, `scrollbar-gutter` |
 | selection | `::selection`, `selection:` |
 | caret | `caret-color`, `caret-` |
@@ -54,7 +55,8 @@ Use it for the audit (what to look for) and for verification (what must be done)
 - [ ] Page and container scrollbars match the theme, light and dark.
 - [ ] Checkbox: checked, indeterminate, disabled, hover, focus, invalid.
 - [ ] Radio: checked, disabled, hover, focus.
-- [ ] Select: custom chevron, padding, disabled, readable `option` in dark mode, RTL if the project has it.
+- [ ] Select closed: custom chevron, padding, disabled, RTL if the project has it.
+- [ ] Select open: `::picker(select)` popup, `option` hover/focus/checked and `option::checkmark` use the tokens; checked by opening it. Readable `option` fallback in dark mode.
 - [ ] Special inputs used in the project (file, date, number, search, color, range, progress, details) covered.
 - [ ] Autofill does not paint fields yellow/blue.
 - [ ] Placeholder contrast ≥ 4.5:1 (it is text).

@@ -63,7 +63,9 @@ Apply in this order. Each item has a recipe in [references/controls.md](referenc
 1. **Global base**: `color-scheme`, `accent-color`, `::selection`, `caret-color`, `:focus-visible`, `-webkit-tap-highlight-color`, `::placeholder`, autofill.
 2. **Scrollbars**: page and scrollable containers, light and dark, `scrollbar-gutter`.
 3. **Checkbox and radio** (including `indeterminate`), plus **switch** if `role="switch"` exists.
-4. **Select** (custom chevron, padding, dark-mode `option`; `appearance: base-select` as progressive enhancement).
+4. **Select: both states.** A select has two parts that are styled separately: the closed field and the open list of options. Styling the field leaves the open list at browser default, so always do both:
+   - Closed field: custom chevron, padding, border, disabled, RTL.
+   - Open list: the `@supports (appearance: base-select)` block from the recipe is required, not optional. It styles `::picker(select)` (popup surface, border, radius, shadow), `option` (padding, hover, focus, checked) and `option::checkmark` with the project's tokens. Match the popup to the site's existing menus, dropdowns or popovers if it has any. Keep the `select option { background; color }` fallback for Firefox and Safari, where the OS draws the list.
 5. **Text, number, search, date/time, file, color inputs and textarea** — only the ones the project uses.
 6. **Range, progress, meter, details/summary** — only the ones the project uses.
 7. **Favicon, app icons, manifest and theme-color.** Only when the project has its own logo. Look for it in the code: an SVG/PNG named `logo*`, `brand*` or `mark*` in `public/`, `static/`, `assets/` or `src/`, or the image/inline SVG used in the header/navbar. Template logos (`vite.svg`, `react.svg`, `next.svg`, `vercel.svg`, etc.) do not count.
@@ -87,6 +89,7 @@ Skip whatever the project does not use. Do not write CSS for controls that do no
 - Run the auditor again; applied items must show as covered.
 - Run the project's build/lint if available (`npm run build`, `npm run lint`, `ng build`, etc.).
 - If you can open it in a browser: test with the keyboard (Tab, Space, arrows), light and dark theme, and 200% zoom.
+- **Open every select** (click it, or focus it and press Alt+Down) and screenshot the open list in a Chromium browser. Options with the system font, system highlight or a white popup on a dark site mean the open list was missed. Without a browser, confirm that `::picker(select)` and `option` rules exist for every native `<select>`.
 - Walk through [references/checklist.md](references/checklist.md) item by item.
 
 ### 5. Delivery (report)

@@ -135,6 +135,8 @@ const STYLED = {
   'accent-color': [/accent-color\s*:/, /\baccent-(\[|[a-z]+-\d|primary|brand)/],
   'appearance none': [/appearance\s*:\s*none/, /\bappearance-none\b/],
   'select base-select': [/base-select/],
+  'select picker (open list)': [/::picker\(select\)/],
+  'select arrow': [/<select[^>]*\bappearance-none\b/, /::picker-icon/, /\bform-select\b/],
   'scrollbar (webkit)': [/::-webkit-scrollbar/],
   'scrollbar (standard)': [/scrollbar-color\s*:/, /scrollbar-width\s*:/],
   'scrollbar-gutter': [/scrollbar-gutter/],
@@ -165,6 +167,7 @@ const HEAD = {
 const TEMPLATE_TITLES = [/Vite \+ (React|Vue|Svelte|TS|Preact|Lit)/, /Create Next App/, /React App<\/title>/, /<title>Vite App<\/title>/, /<title>SvelteKit/, /<title>Astro<\/title>/];
 const TEMPLATE_ICON_REFS = /(href|src)=\{?["'][^"']*(vite\.svg|react\.svg|logo192\.png|next\.svg|vercel\.svg)["']/;
 
+const nativeSelects = [];
 const found = Object.fromEntries(Object.keys(CONTROLS).map((k) => [k, []]));
 const styled = Object.fromEntries(Object.keys(STYLED).map((k) => [k, []]));
 const head = Object.fromEntries(Object.keys(HEAD).map((k) => [k, []]));
@@ -187,6 +190,7 @@ for (const f of codeFiles) {
   lines.forEach((line, i) => {
     const loc = `${r}:${i + 1}`;
     for (const [k, res] of Object.entries(CONTROLS)) if (res.some((re) => re.test(line))) found[k].push(loc);
+    if (/<select[\s>]/.test(line)) nativeSelects.push(loc);
     for (const [k, res] of Object.entries(STYLED)) if (res.some((re) => re.test(line))) styled[k].push(loc);
     for (const [k, res] of Object.entries(HEAD)) if (res.some((re) => re.test(line))) head[k].push(loc);
     if (TEMPLATE_TITLES.some((re) => re.test(line))) templateTitles.push(loc);
@@ -194,6 +198,9 @@ for (const f of codeFiles) {
   });
 
   if (STYLE_EXT.has(e)) {
+    // a select rule with appearance:none usually spans several lines, so match the whole file
+    const selRule = text.match(/(^|[\s,}])select\b[^{};]*\{[^}]*appearance\s*:\s*none/m);
+    if (selRule) styled['select arrow'].push(`${r}:${text.slice(0, selRule.index).split(/\r?\n/).length}`);
     const vars = (text.match(/--[\w-]+\s*:/g) || []).length;
     const theme = /@theme\b/.test(text);
     const base = /@import\s+["']tailwindcss["']|@tailwind\s+base|^\s*(html|body|:root)\s*[,{]/m.test(text);
@@ -233,7 +240,8 @@ gap(!isStyled('::selection'), 'Default ::selection (system blue).');
 gap(!isStyled('caret-color'), 'Default caret-color.');
 gap(!isStyled(':focus-visible'), 'No :focus-visible: generic or removed focus ring.');
 gap(!isStyled('tap-highlight'), 'Default -webkit-tap-highlight-color (gray flash on mobile tap).');
-gap(used('select') && !isStyled('appearance none') && !isStyled('select base-select'), 'select uses the system arrow and look.');
+gap(nativeSelects.length > 0 && !isStyled('select arrow') && !isStyled('select base-select'), 'Closed <select> uses the system arrow and look.');
+gap(nativeSelects.length > 0 && !isStyled('select picker (open list)'), `Open <select> list (options popup) still at browser default: add appearance: base-select with ::picker(select) and option styles (${nativeSelects.length} native select${nativeSelects.length > 1 ? 's' : ''}).`);
 gap(used('checkbox') && !isStyled('appearance none') && !isStyled('accent-color'), 'Unstyled native checkbox.');
 gap(used('file') && !isStyled('::file-selector-button'), 'File input with default "Choose file" button.');
 gap(used('number') && !isStyled('number spin buttons'), 'Number input with native spinners (review).');
